@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build. The files 
 
 - `index.html`: the page. Each project is one `<li class="project">`.
 - `style.css`, `script.js`: the look, and the screen that changes as you point at a project.
-- `img/`: a 1120 by 840 picture for each project, and a 224 by 168 `-small` copy for phones.
+- `img/`: a 1120 by 840 picture for each project, and a 224 by 168 `-small` copy for phones. Steam games use 1280 by 720 and 224 by 126.
 - `fonts/`: Bowlby One and Hanken Grotesk, both under the SIL Open Font License.
 
 To look at it locally, run `python3 -m http.server` in this folder and open http://localhost:8000.

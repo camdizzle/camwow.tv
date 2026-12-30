@@ -8,11 +8,14 @@ for (const section of document.querySelectorAll('section')) {
     if (project.classList.contains('on')) return;
     section.querySelector('.project.on').classList.remove('on');
     project.classList.add('on');
-    const { href, host, pathname } = project.querySelector('.open');
     picture.src = project.dataset.img;
-    screen.querySelector('.tv').href = href;
     screen.querySelector('.title').textContent = project.querySelector('.name').textContent;
+
+    // Games that are not out yet have no link to open.
     const button = screen.querySelector('.button');
+    if (!button) return;
+    const { href, host, pathname } = project.querySelector('.open');
+    screen.querySelector('.tv').href = href;
     button.href = href;
     button.textContent = `Open ${host}${pathname.replace(/\/$/, '')}`;
   };

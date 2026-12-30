@@ -11,7 +11,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; font: 17px/1.45 "Hanken Grotesk", system-ui, sans-serif; color: var(--black); background: var(--magenta); }
+body { margin: 0; font: 17px/1.45 "Hanken Grotesk", system-ui, sans-serif; color: var(--black); background: var(--cyan); }
 a { color: inherit; }
 ul { list-style: none; margin: 0; padding: 0; }
 h1, h2, .name, .title { font-family: var(--display); font-weight: 400; }
@@ -29,9 +29,11 @@ nav { display: flex; flex-wrap: wrap; gap: 12px; }
 nav a, .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 24px; font-weight: 700; text-decoration: none; }
 .to-ai { background: var(--gold); color: var(--black); }
 .to-twitch { background: var(--magenta); }
+.to-steam { background: var(--cyan); color: var(--black); }
 
 #ai { background: var(--gold); }
 #twitch { background: var(--magenta); color: var(--white); }
+#steam { background: var(--cyan); }
 .band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; padding-block: 56px 64px; }
 #twitch .band { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
 #twitch .screen { order: -1; }
@@ -42,6 +44,7 @@ h3 { margin: 20px 0 4px; font-size: 17px; }
 .project > div { flex: 1; }
 .project.on { background: var(--black); color: var(--white); }
 .open { display: block; text-decoration: none; }
+button.open { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
 .name, .text { display: block; }
 .name { font-size: 23px; line-height: 1.2; }
 .also { display: inline-block; padding: 4px 0; font-weight: 600; text-underline-offset: 3px; }
@@ -52,6 +55,11 @@ h3 { margin: 20px 0 4px; font-size: 17px; }
 .tv img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 20px; }
 .caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 20px 18px 0; }
 .title { font-size: 28px; line-height: 1.15; }
+.soon { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 7px 14px; border-radius: 18px; background: var(--black); color: var(--white); font: 700 16px/1.3 "Hanken Grotesk", system-ui, sans-serif; }
+.status { font-weight: 700; }
+#steam .tv img { aspect-ratio: 16 / 9; }
+#steam .thumb { height: 59px; }
+#steam .project { align-items: flex-start; }
 .button { background: var(--black); color: var(--white); }
 #twitch .button { background: var(--white); color: var(--black); }
 
@@ -60,7 +68,8 @@ h3 { margin: 20px 0 4px; font-size: 17px; }
   .screen { display: none; }
   .thumb { display: block; }
   .project, .project.on { margin: 0; padding: 12px 0; background: none; color: inherit; }
-  #ai .on :focus-visible { outline-color: var(--black); }
+  #ai .on :focus-visible, #steam .on :focus-visible { outline-color: var(--black); }
+  .soon { margin-left: 0; }
   .top { flex-direction: column; align-items: flex-start; gap: 20px; }
   .logo { width: 128px; height: 128px; }
 }
